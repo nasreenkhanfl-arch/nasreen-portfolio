@@ -232,7 +232,8 @@
         "chat meter"
         "flow assist"
         "case case"
-        "case2 case2";
+        "case2 case2"
+        "case3 case3";
       gap: 14px;
     }
     .ui {
@@ -268,7 +269,8 @@
     .bar i { display: block; height: 100%; width: 57%; background: #0f8f86; }
     .lift { margin: 10px 0 0; color: var(--muted); font-size: .82rem; }
     .case { grid-area: case; display: grid; gap: 18px; }
-    .case-agent { grid-area: case2; }
+    .case-mid { grid-area: case2; }
+    .case-floor { grid-area: case3; }
     .case-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
     .case-head img { width: 48px; height: auto; flex: none; }
     .case .eyebrow { margin: 0 0 4px; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-family: Outfit, sans-serif; font-style: normal; }
@@ -689,7 +691,7 @@
       .hero h1 { font-size: clamp(2.4rem, 10vw, 3.2rem); }
       .portrait { width: min(260px, 78vw); height: 340px; }
       .posts, .hobbies { grid-template-columns: 1fr; }
-      .bento { grid-template-areas: "chat" "meter" "flow" "assist" "case" "case2"; }
+      .bento { grid-template-areas: "chat" "meter" "flow" "assist" "case" "case2" "case3"; }
       .case-grid { grid-template-columns: 1fr; }
       .logo img { height: 36px; }
       .card, .card:nth-child(2) { min-height: 0; justify-content: flex-start; gap: 14px; }

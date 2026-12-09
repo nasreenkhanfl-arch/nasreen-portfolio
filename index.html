@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="images/logo-mark.png">
-  <link rel="stylesheet" href="site.css?v=17">
+  <link rel="stylesheet" href="site.css?v=18">
 
 </head>
 <body>
@@ -91,6 +91,32 @@
         <article class="ui case">
           <div class="case-head">
             <div>
+              <p class="eyebrow">Case · US media partner · IVR and chat</p>
+              <h3>Deterministic subflows, rebuilt as an agentic flow</h3>
+            </div>
+            <img src="images/logo-mark.png" alt="Nasreen Khan">
+          </div>
+          <div class="case-grid">
+            <div>
+              <span>01</span>
+              <h4>Problem</h4>
+              <p>IVR and chat were both deterministic trees. Each journey was a chain of subflows holding static content, and the state of one subflow had to be carried forward before the next could run. A change in one branch had to be copied through every branch that depended on it.</p>
+            </div>
+            <div>
+              <span>02</span>
+              <h4>Method</h4>
+              <p>The same journeys were rebuilt in Google Conversational Agents as agentic flows, for both IVR and chat. Tools were reused with the context they already hold, instead of being rewired into each subflow. Intents in one category were covered by shared prompts and those tools, so a new intent in the category did not need its own subflow.</p>
+            </div>
+            <div>
+              <span>03</span>
+              <h4>Outcome</h4>
+              <p>Dependencies on carried-forward state fell 36%. One prompt-and-tool path now covers the intents in a category, on both IVR and chat.</p>
+            </div>
+          </div>
+        </article>
+        <article class="ui case case-mid">
+          <div class="case-head">
+            <div>
               <p class="eyebrow">Case · US telecom provider</p>
               <h3>Disambiguating intents on one customer portal</h3>
             </div>
@@ -114,11 +140,11 @@
             </div>
           </div>
         </article>
-        <article class="ui case case-agent">
+        <article class="ui case case-floor">
           <div class="case-head">
             <div>
-              <p class="eyebrow">Case · US media partner · IVR and chat</p>
-              <h3>Deterministic subflows, rebuilt as an agentic flow</h3>
+              <p class="eyebrow">Case · US healthcare · Cisco Webex Contact Center</p>
+              <h3>300 agents onto a live floor</h3>
             </div>
             <img src="images/logo-mark.png" alt="Nasreen Khan">
           </div>
@@ -126,17 +152,17 @@
             <div>
               <span>01</span>
               <h4>Problem</h4>
-              <p>IVR and chat were both deterministic trees. Each journey was a chain of subflows holding static content, and the state of one subflow had to be carried forward before the next could run. A change in one branch had to be copied through every branch that depended on it.</p>
+              <p>The whole floor had to move onto a new contact centre platform without a break in service, and without losing the data already on it. The agents sat across regions, skill groups, and departments, and they still had to take contacts while the desktop, skills, and routing changed.</p>
             </div>
             <div>
               <span>02</span>
               <h4>Method</h4>
-              <p>The same journeys were rebuilt in Google Conversational Agents as agentic flows, for both IVR and chat. Tools were reused with the context they already hold, instead of being rewired into each subflow. Intents in one category were covered by shared prompts and those tools, so a new intent in the category did not need its own subflow.</p>
+              <p>Configuration and adoption were owned as one job. Agents in every region, skill group, and department were configured on Webex Contact Center with their existing data kept, and brought live on the desktop they would use. Adoption sat inside the rollout, not in a course handed over after go-live.</p>
             </div>
             <div>
               <span>03</span>
               <h4>Outcome</h4>
-              <p>Dependencies on carried-forward state fell 36%. One prompt-and-tool path now covers the intents in a category, on both IVR and chat.</p>
+              <p>More than 300 agents, across regions, skill groups, and departments, were configured and live with their data intact, and with 95% satisfaction. Adoption was the people project. The platform change did not carry it on its own.</p>
             </div>
           </div>
         </article>
