@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blogs &amp; Articles — Nasreen Khan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=2">
+</head>
+<body>
+  <div class="sheet">
+    <header>
+      <a class="logo" href="nasreen.html">Nasreen Khan</a>
+      <p class="top-badge"><i class="mark" aria-hidden="true"></i> Blogs &amp; Articles</p>
+      <input class="nav-toggle" id="nav-toggle" type="checkbox">
+      <label class="nav-btn" for="nav-toggle" aria-label="Open menu"><span></span></label>
+      <nav>
+        <a href="index.html">House</a>
+        <a href="nasreen.html">Home</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="nasreen.html#hobbies">Hobbies</a>
+        <a href="nasreen.html#about">About</a>
+        <a href="nasreen.html#contact">Contact</a>
+      </nav>
+    </header>
+    <section>
+      <p class="kicker">/ Writing · one a day</p>
+      <h2>Blogs &amp; Articles</h2>
+      <div class="wrap works-grid" id="list"></div>
+    </section>
+    <footer>
+      <nav>
+        <a href="index.html">House</a>
+        <a href="nasreen.html">Home</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="nasreen.html#contact">Contact</a>
+      </nav>
+      <span>© 2026 Nasreen Khan</span>
+    </footer>
+  </div>
+  <script src="posts.js"></script>
+  <script>
+    document.getElementById("list").innerHTML = POSTS.map(postCard).join("");
+    document.querySelectorAll("nav").forEach(nav => {
+      nav.addEventListener("click", () => { document.getElementById("nav-toggle").checked = false; });
+    });
+  </script>
+</body>
+</html>

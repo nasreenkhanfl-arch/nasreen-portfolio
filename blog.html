@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — Nasreen Khan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=2">
+</head>
+<body>
+  <div class="sheet">
+    <header>
+      <a class="logo" href="nasreen.html">Nasreen Khan</a>
+      <p class="top-badge"><i class="mark" aria-hidden="true"></i> Blogs &amp; Articles</p>
+      <input class="nav-toggle" id="nav-toggle" type="checkbox">
+      <label class="nav-btn" for="nav-toggle" aria-label="Open menu"><span></span></label>
+      <nav>
+        <a href="index.html">House</a>
+        <a href="nasreen.html">Home</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="nasreen.html#hobbies">Hobbies</a>
+        <a href="nasreen.html#about">About</a>
+        <a href="nasreen.html#contact">Contact</a>
+      </nav>
+    </header>
+    <article class="article" id="view"></article>
+    <footer>
+      <nav>
+        <a href="index.html">House</a>
+        <a href="nasreen.html">Home</a>
+        <a href="blogs.html">Blogs</a>
+        <a href="nasreen.html#contact">Contact</a>
+      </nav>
+      <span>© 2026 Nasreen Khan</span>
+    </footer>
+  </div>
+  <script src="posts.js"></script>
+  <script>
+    const slug = new URLSearchParams(location.search).get("p");
+    const post = POSTS.find(item => item.slug === slug) || POSTS[0];
+    document.title = post.title + " — Nasreen Khan";
+    const link = "https://www.goodreads.com/user/show/102535163";
+    const body = post.body.map(paragraph => {
+      const html = paragraph.split(link).join(`<a href="${link}" target="_blank" rel="noopener">${link}</a>`);
+      return `<p>${html}</p>`;
+    }).join("");
+    document.getElementById("view").innerHTML =
+      `<a class="back" href="blogs.html">← All writing</a>` +
+      `<img src="${post.image}" alt="">` +
+      `<p class="kicker" style="text-align:left">${post.tag}</p>` +
+      `<p class="when"><time datetime="${post.date || ""}">${prettyDate(post.date)}</time></p>` +
+      `<h1>${post.title}</h1>` +
+      body;
+    document.querySelectorAll("nav").forEach(nav => {
+      nav.addEventListener("click", () => { document.getElementById("nav-toggle").checked = false; });
+    });
+  </script>
+</body>
+</html>
