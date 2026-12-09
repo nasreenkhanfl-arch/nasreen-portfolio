@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="images/logo-mark.png">
-  <link rel="stylesheet" href="site.css?v=7">
+  <link rel="stylesheet" href="site.css?v=15">
 </head>
 <body>
   <div class="sheet">
     <header>
-      <a class="logo" href="index.html"><img src="images/logo-full.png" alt="Nasreen Khan, Conversational AI Lead"></a>
+      <a class="logo" href="index.html"><img src="images/logo-full.png?v=2" alt="Nasreen Khan"></a>
       <p class="top-badge"><i class="mark" aria-hidden="true"></i> Blogs &amp; Articles</p>
       <input class="nav-toggle" id="nav-toggle" type="checkbox">
       <label class="nav-btn" for="nav-toggle" aria-label="Open menu"><span></span></label>
@@ -32,7 +32,7 @@
         <a href="blogs.html">Blogs</a>
         <a href="index.html#contact">Contact</a>
       </nav>
-      <span>© 2026</span>
+      <span class="foot-brand"><img src="images/logo-mark.png" alt="">© 2026</span>
     </footer>
   </div>
   <script src="posts.js"></script>
@@ -42,7 +42,7 @@
     document.title = post.title + " — Nasreen Khan";
     const link = "https://www.goodreads.com/user/show/102535163";
     const body = post.body.map(paragraph => {
-      const html = paragraph.split(link).join(`<a href="${link}" target="_blank" rel="noopener">${link}</a>`);
+      const html = paragraph.split(link).join(`<a href="https://www.goodreads.com/nasreenkhan" target="_blank" rel="noopener">Goodreads</a>`);
       return `<p>${html}</p>`;
     }).join("");
     document.getElementById("view").innerHTML =
