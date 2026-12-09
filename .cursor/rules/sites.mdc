@@ -1,0 +1,11 @@
+---
+description: Which domain serves which portfolio
+alwaysApply: true
+---
+
+# Sites
+
+- nasreenkhan.in serves the nasreen-portfolio repository. That repository is Nasreen Khan's profile only.
+- pattan.in serves the pattan-portfolio repository. That repository is the House of Pattan only.
+- Do not add Pattan house pages, the Pattan logo, or family.css to nasreen-portfolio.
+- Do not add Nasreen's portfolio pages to pattan-portfolio. Link to https://nasreenkhan.in instead.

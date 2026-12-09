@@ -576,7 +576,56 @@
       .sheet { margin: 0; border-radius: 0; }
       .wrap { width: min(1080px, calc(100% - 32px)); }
     }
+    h1, h2, h3, nav a, .logo, .socials a, footer a, .back, .giant, .btn, .tech {
+      transition: color .55s ease, background-size .55s ease, background-color .55s ease, transform .55s ease, box-shadow .55s ease;
+    }
+    nav a, .logo, .socials a, footer a, .back, .giant {
+      background-image: linear-gradient(90deg, #7eaea8, #a9b8d0);
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      background-size: 0 2px;
+    }
+    nav a:hover, .logo:hover, .socials a:hover, footer a:hover, .back:hover, .giant:hover,
+    h1:hover, h2:hover, h3:hover {
+      color: #3e6270;
+      background-size: 100% 2px;
+    }
+    .card, .work, .hobby, .ui, .portrait, .about-photo, .stat, .post, .cta, section {
+      position: relative;
+    }
+    .card::before, .work::before, .hobby::before, .ui::before, .portrait::before,
+    .about-photo::before, .stat::before, .post::before, .cta::before, section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 2px;
+      background: linear-gradient(135deg, #8ec4c4, #d7e4d6 48%, #b7c4dc);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity .55s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .card:hover::before, .work:hover::before, .hobby:hover::before, .ui:hover::before,
+    .portrait:hover::before, .about-photo:hover::before, .stat:hover::before,
+    .post:hover::before, .cta:hover::before, section:hover::before { opacity: 1; }
+    .portrait, .about-photo, .article img, .cover {
+      transition: box-shadow .55s ease, transform .55s ease, filter .55s ease;
+    }
+    .portrait:hover, .about-photo:hover, .article img:hover, .cover:hover {
+      box-shadow: 0 0 0 2px #f7f3ea, 0 0 0 4px #8fb8c4, 0 0 0 7px #c9d8cf;
+    }
     @media (prefers-reduced-motion: reduce) {
       .track { animation: none; }
       html { scroll-behavior: auto; }
+      h1, h2, h3, nav a, .logo, .socials a, footer a, .back, .giant, .btn, .tech,
+      .portrait, .about-photo, .article img, .cover,
+      .card::before, .work::before, .hobby::before, .ui::before, .portrait::before,
+      .about-photo::before, .stat::before, .post::before, .cta::before, section::before {
+        transition: none;
+      }
     }
