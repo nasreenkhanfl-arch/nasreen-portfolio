@@ -231,7 +231,8 @@
       grid-template-areas:
         "chat meter"
         "flow assist"
-        "case case";
+        "case case"
+        "case2 case2";
       gap: 14px;
     }
     .ui {
@@ -266,12 +267,17 @@
     .bar { height: 8px; background: #e7e2da; border-radius: 99px; overflow: hidden; margin-top: 8px; }
     .bar i { display: block; height: 100%; width: 57%; background: #0f8f86; }
     .lift { margin: 10px 0 0; color: var(--muted); font-size: .82rem; }
-    .case { grid-area: case; display: grid; gap: 10px; }
-    .case-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
-    .case-head img { width: 52px; height: auto; }
-    .case-head h3, .case-head p { margin: 0; }
-    .case > p { margin: 0; max-width: 78ch; font-size: .95rem; color: var(--ink); }
-    .case strong { font-weight: 600; }
+    .case { grid-area: case; display: grid; gap: 18px; }
+    .case-agent { grid-area: case2; }
+    .case-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+    .case-head img { width: 48px; height: auto; flex: none; }
+    .case .eyebrow { margin: 0 0 4px; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-family: Outfit, sans-serif; font-style: normal; }
+    .case h3 { margin: 0; font-size: 1.35rem; letter-spacing: -.03em; font-weight: 560; }
+    .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .case-grid div { border-top: 2px solid #0f8f86; padding-top: 12px; }
+    .case-grid span { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 1.35rem; color: #0f8f86; }
+    .case-grid h4 { margin: 4px 0 8px; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; }
+    .case-grid p { margin: 0; color: var(--ink); font-size: .92rem; line-height: 1.55; }
     .flow { grid-area: flow; }
     .steps { display: flex; gap: 8px; margin-top: 12px; }
     .steps div {
@@ -683,7 +689,8 @@
       .hero h1 { font-size: clamp(2.4rem, 10vw, 3.2rem); }
       .portrait { width: min(260px, 78vw); height: 340px; }
       .posts, .hobbies { grid-template-columns: 1fr; }
-      .bento { grid-template-areas: "chat" "meter" "flow" "assist" "case"; }
+      .bento { grid-template-areas: "chat" "meter" "flow" "assist" "case" "case2"; }
+      .case-grid { grid-template-columns: 1fr; }
       .logo img { height: 36px; }
       .card, .card:nth-child(2) { min-height: 0; justify-content: flex-start; gap: 14px; }
       section { padding: 40px 0; }

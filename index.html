@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="images/logo-mark.png">
-  <link rel="stylesheet" href="site.css?v=15">
+  <link rel="stylesheet" href="site.css?v=17">
 
 </head>
 <body>
@@ -91,14 +91,54 @@
         <article class="ui case">
           <div class="case-head">
             <div>
-              <h3>Use case</h3>
-              <p>Client: US telecom provider</p>
+              <p class="eyebrow">Case · US telecom provider</p>
+              <h3>Disambiguating intents on one customer portal</h3>
             </div>
             <img src="images/logo-mark.png" alt="Nasreen Khan">
           </div>
-          <p><strong>Problem.</strong> One particular user portal had many intents. They were recognized incorrectly, so routing was inaccurate and agent requests lined up.</p>
-          <p><strong>Approach.</strong> Intents and their ground-truth utterances were separated so they would not look alike. Each intent was tied to the phrases that belong to it, and edge cases were added so routing could recognize them more accurately.</p>
-          <p><strong>Result.</strong> The changes took 3 months. Overall containment lifted 17%, and each intent moved about 5 to 7%.</p>
+          <div class="case-grid">
+            <div>
+              <span>01</span>
+              <h4>Problem</h4>
+              <p>One portal carried many intents whose ground-truth utterances were too alike. The recognizer assigned the wrong intent, routing followed that error, and contacts that should have finished in self-service queued for a live agent.</p>
+            </div>
+            <div>
+              <span>02</span>
+              <h4>Method</h4>
+              <p>Neighboring intents were separated. Utterances that could match more than one intent were rewritten, each intent was bound only to the phrases that belong to it, and edge-case utterances were added so boundary requests routed on the right intent.</p>
+            </div>
+            <div>
+              <span>03</span>
+              <h4>Outcome</h4>
+              <p>In 3 months, containment moved from about 40% to 57%, a 17-point lift. Containment on each intent moved about 5 to 7 points.</p>
+            </div>
+          </div>
+        </article>
+        <article class="ui case case-agent">
+          <div class="case-head">
+            <div>
+              <p class="eyebrow">Case · US media partner · IVR and chat</p>
+              <h3>Deterministic subflows, rebuilt as an agentic flow</h3>
+            </div>
+            <img src="images/logo-mark.png" alt="Nasreen Khan">
+          </div>
+          <div class="case-grid">
+            <div>
+              <span>01</span>
+              <h4>Problem</h4>
+              <p>IVR and chat were both deterministic trees. Each journey was a chain of subflows holding static content, and the state of one subflow had to be carried forward before the next could run. A change in one branch had to be copied through every branch that depended on it.</p>
+            </div>
+            <div>
+              <span>02</span>
+              <h4>Method</h4>
+              <p>The same journeys were rebuilt in Google Conversational Agents as agentic flows, for both IVR and chat. Tools were reused with the context they already hold, instead of being rewired into each subflow. Intents in one category were covered by shared prompts and those tools, so a new intent in the category did not need its own subflow.</p>
+            </div>
+            <div>
+              <span>03</span>
+              <h4>Outcome</h4>
+              <p>Dependencies on carried-forward state fell 36%. One prompt-and-tool path now covers the intents in a category, on both IVR and chat.</p>
+            </div>
+          </div>
         </article>
       </div>
     </section>
