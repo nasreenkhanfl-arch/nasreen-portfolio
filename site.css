@@ -41,12 +41,11 @@
       padding: 22px 28px 8px;
     }
     .logo {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-style: italic;
-      font-size: 1.55rem;
+      display: flex;
+      align-items: center;
       text-decoration: none;
-      letter-spacing: -.02em;
     }
+    .logo img { height: 46px; width: auto; }
     .top-badge {
       display: flex;
       align-items: center;
@@ -219,7 +218,8 @@
       grid-template-columns: 1.15fr .85fr;
       grid-template-areas:
         "chat meter"
-        "flow assist";
+        "flow assist"
+        "case case";
       gap: 14px;
     }
     .ui {
@@ -253,6 +253,13 @@
     .big small { font-family: Outfit, sans-serif; font-style: normal; font-size: 1rem; color: var(--muted); letter-spacing: 0; }
     .bar { height: 8px; background: #e7e2da; border-radius: 99px; overflow: hidden; margin-top: 8px; }
     .bar i { display: block; height: 100%; width: 57%; background: #0f8f86; }
+    .lift { margin: 10px 0 0; color: var(--muted); font-size: .82rem; }
+    .case { grid-area: case; display: grid; gap: 10px; }
+    .case-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+    .case-head img { width: 52px; height: auto; }
+    .case-head h3, .case-head p { margin: 0; }
+    .case > p { margin: 0; max-width: 78ch; font-size: .95rem; color: var(--ink); }
+    .case strong { font-weight: 600; }
     .flow { grid-area: flow; }
     .steps { display: flex; gap: 8px; margin-top: 12px; }
     .steps div {
@@ -573,7 +580,8 @@
       .lede, .trust { text-align: center; max-width: 420px; }
       .portrait { width: min(260px, 78vw); height: 340px; }
       .posts, .hobbies { grid-template-columns: 1fr; }
-      .bento { grid-template-areas: "chat" "meter" "flow" "assist"; }
+      .bento { grid-template-areas: "chat" "meter" "flow" "assist" "case"; }
+      .logo img { height: 36px; }
       .card:nth-child(2) { margin-top: 0; transform: none; }
       .chain { display: none; }
       .focus { grid-template-columns: 1fr; padding-inline: 16px; }
