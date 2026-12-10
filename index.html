@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="images/logo-mark.png">
-  <link rel="stylesheet" href="site.css?v=18">
+  <link rel="stylesheet" href="site.css?v=19">
 
 </head>
 <body>
@@ -21,6 +21,7 @@
       <label class="nav-btn" for="nav-toggle" aria-label="Open menu"><span></span></label>
       <nav>
         <a href="#top">Home</a>
+        <a href="#projects">Projects</a>
         <a href="blogs.html">Blogs</a>
         <a href="#hobbies">Hobbies</a>
         <a href="#about">About</a>
@@ -236,6 +237,121 @@
       </div>
     </section>
 
+    <section id="projects">
+      <p class="kicker">/ Try the work</p>
+      <h2>Pet projects</h2>
+      <p class="projects-lead">Six demos in the browser. The shop and the clinic are made up. The chat lines are a sample, not a client extract.</p>
+      <div class="wrap">
+        <article class="project">
+          <div>
+            <p class="eyebrow">01 · Chat logs</p>
+            <h3>Containment Doctor</h3>
+            <p>Paste transcripts. It ranks the intents, marks where someone asks for a live agent, and flags frustration. Then it names the journeys to fix first, and a containment estimate from those handoffs.</p>
+            <p class="stack">The same read I do in pandas and BigQuery. This page runs it in the browser so you can try it. The telecom case above is the measured 40% to 57%.</p>
+          </div>
+          <div class="demo">
+            <label for="doctor-log">One chat per line</label>
+            <textarea id="doctor-log" rows="7"></textarea>
+            <div class="demo-actions">
+              <button class="btn" type="button" id="doctor-sample">Load sample logs</button>
+              <button class="btn ghost" type="button" id="doctor-run">Analyse</button>
+            </div>
+            <div id="doctor-out"></div>
+          </div>
+        </article>
+        <article class="project">
+          <div>
+            <p class="eyebrow">02 · Playbook</p>
+            <h3>Agentic store desk</h3>
+            <p>A made-up shop. The bot checks an order, starts a refund, or hands over to a person with a summary of what it already did. Answers about shipping come from a small FAQ store.</p>
+            <p class="stack">The playbook shape: pick a tool, then act. Orders here are fake. I build this pattern in Gemini Playbooks, with a data store and an API.</p>
+          </div>
+          <div class="demo">
+            <div id="store-log" class="plog"></div>
+            <div class="suggest" id="store-chips">
+              <button type="button" data-ask="Where is order NL-1042?">Check NL-1042</button>
+              <button type="button" data-ask="Refund order NL-1042">Start a refund</button>
+              <button type="button" data-ask="I need a person">Hand over</button>
+            </div>
+            <form id="store-form" class="demo-actions">
+              <input id="store-text" type="text" placeholder="Ask about an order, a refund, or a person" autocomplete="off">
+              <button class="btn" type="submit">Send</button>
+            </form>
+          </div>
+        </article>
+        <article class="project">
+          <div>
+            <p class="eyebrow">03 · Voice</p>
+            <h3>Voice receptionist</h3>
+            <p>A made-up clinic. Book a visit in English, Hindi, or Telugu. Use the mic, or type. It asks the day, the name, then confirms the slot.</p>
+            <p class="stack">The browser’s speech engine, so the button works on this page. Phone IVRs I ship on Dialogflow CX.</p>
+          </div>
+          <div class="demo">
+            <div class="lang-row" id="clinic-langs">
+              <button type="button" data-lang="en" aria-pressed="true">English</button>
+              <button type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+              <button type="button" data-lang="te" aria-pressed="false">తెలుగు</button>
+            </div>
+            <div id="clinic-log" class="plog"></div>
+            <form id="clinic-form" class="demo-actions">
+              <input id="clinic-text" type="text" placeholder="Tomorrow, कल, or రేపు" autocomplete="off">
+              <button class="btn" type="submit">Send</button>
+              <button class="btn ghost" type="button" id="clinic-mic">Try the mic</button>
+            </form>
+            <p id="clinic-note" class="demo-note"></p>
+          </div>
+        </article>
+        <article class="project">
+          <div>
+            <p class="eyebrow">04 · Agent Assist</p>
+            <h3>Next reply, from the thread</h3>
+            <p>Paste a live chat. It names the intent, writes the summary an agent would see, and suggests the next reply. If the customer has asked for a person, the reply is the handoff, not another loop.</p>
+            <p class="stack">The summarization pattern from Agent Assist. This page runs it on the text you paste.</p>
+          </div>
+          <div class="demo">
+            <label for="assist-log">One turn per line</label>
+            <textarea id="assist-log" rows="6"></textarea>
+            <div class="demo-actions">
+              <button class="btn" type="button" id="assist-sample">Load a thread</button>
+              <button class="btn ghost" type="button" id="assist-run">Read it</button>
+            </div>
+            <div id="assist-out"></div>
+          </div>
+        </article>
+        <article class="project">
+          <div>
+            <p class="eyebrow">05 · Grounded answers</p>
+            <h3>Ask the resume</h3>
+            <p>Ask about the work. A specific question is answered from the resume. A general one gets a short professional reply in the same voice.</p>
+            <p class="stack">A small data store, the same shape as RAG. No answer is invented past those facts.</p>
+          </div>
+          <div class="demo">
+            <div id="resume-log" class="plog"></div>
+            <div class="suggest" id="resume-chips">
+              <button type="button" data-ask="What was the telecom containment result?">Containment</button>
+              <button type="button" data-ask="Where have you worked?">Employers</button>
+              <button type="button" data-ask="What is your notice period?">Notice period</button>
+            </div>
+            <form id="resume-form" class="demo-actions">
+              <input id="resume-text" type="text" placeholder="Ask about the work" autocomplete="off">
+              <button class="btn" type="submit">Ask</button>
+            </form>
+          </div>
+        </article>
+        <article class="project">
+          <div>
+            <p class="eyebrow">06 · Evaluation</p>
+            <h3>Bot scorecard</h3>
+            <p>A fixed set of questions. Each one is scored for the right intent, a handoff the bot should not have taken, and an answer it missed.</p>
+            <p class="stack">The test pass before a bot goes live. Paraphrases fail here on purpose, so the score is not a perfect sheet.</p>
+          </div>
+          <div class="demo">
+            <div id="score-out"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="blogs">
       <p class="kicker">/ Writing</p>
       <h2>Blogs &amp; Articles</h2>
@@ -396,6 +512,7 @@
       <p>Open to conversations on AI agents, conversational AI, and contact centre transformation.</p>
       <div class="cta-actions">
         <button class="btn" type="button" id="mail">Get in Touch →</button>
+        <a class="btn ghost" href="Nasreen_Khan_P_Resume.pdf" download>Download resume</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/nasreen-khan-pattan" target="_blank" rel="noopener">LinkedIn</a>
       </div>
       <p class="cta-links">Hyderabad</p>
@@ -404,6 +521,7 @@
     <footer>
       <nav>
         <a href="#top">Home</a>
+        <a href="#projects">Projects</a>
         <a href="blogs.html">Blogs</a>
         <a href="#hobbies">Hobbies</a>
         <a href="#about">About</a>
@@ -413,6 +531,7 @@
     </footer>
   </div>
   <script src="posts.js"></script>
+  <script src="projects.js?v=3"></script>
   <script>
     const homeSlugs = ["dopamine", "ai-agents", "sapiens", "reading"];
     const homePosts = homeSlugs.map(slug => POSTS.find(item => item.slug === slug)).filter(Boolean);
